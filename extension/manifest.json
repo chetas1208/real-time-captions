@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "Real-Time Audio Transcription",
+    "version": "1.0.0",
+    "description": "Capture tab audio and stream to Node.js for real-time transcription",
+    "permissions": [
+        "tabCapture",
+        "tabs",
+        "activeTab",
+        "offscreen",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "subtitles.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
