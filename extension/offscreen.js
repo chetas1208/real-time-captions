@@ -79,7 +79,9 @@ async function startAudioCapture(streamId) {
     const source = audioContext.createMediaStreamSource(mediaStream);
     
     // Create a ScriptProcessorNode to get raw audio data for transcription
-    audioProcessor = audioContext.createScriptProcessor(4096, 1, 1);
+    // Smaller buffer size (2048) = lower latency but slightly more CPU usage
+    // 4096 = balanced, 2048 = faster, 1024 = fastest but more CPU intensive
+    audioProcessor = audioContext.createScriptProcessor(2048, 1, 1);
     
     let chunkCount = 0;
     audioProcessor.onaudioprocess = (e) => {

@@ -23,11 +23,14 @@ function createDeepgramConnection() {
   // Create a websocket connection to Deepgram
   const connection = deepgram.listen.live({
     smart_format: true,
-    model: 'nova-2',
+    model: 'nova-2', // Use 'nova' or 'base' for faster but less accurate results
     language: 'en-US',
     encoding: 'linear16',
     sample_rate: 16000,
     channels: 1,
+    interim_results: true, // Enable partial transcripts for faster display
+    endpointing: 300, // Shorter endpointing (ms) = faster results
+    vad_events: true, // Voice activity detection for faster response
   });
 
   // Listen for any transcripts received from Deepgram and write them to the console.
@@ -36,17 +39,23 @@ function createDeepgramConnection() {
     if (data.channel?.alternatives?.[0]?.transcript) {
       const transcript = data.channel.alternatives[0].transcript;
       if (transcript.trim()) {
-        console.log('Transcript:', transcript);
+        const isFinal = data.is_final || false;
+        const transcriptType = isFinal ? 'Final' : 'Interim';
+        console.log(`${transcriptType} Transcript:`, transcript);
+        
         // Send transcript back to extension via WebSocket
-        // Use the global extensionWs variable which is always the current connection
+        // Process both interim and final results for faster display
         if (extensionWs && extensionWs.readyState === WebSocket.OPEN) {
           try {
             const message = JSON.stringify({
               type: 'transcript',
-              text: transcript
+              text: transcript,
+              is_final: isFinal // Indicate if this is a final or interim result
             });
             extensionWs.send(message);
-            console.log('Sent transcript to extension:', transcript);
+            if (isFinal) {
+              console.log('Sent final transcript to extension:', transcript);
+            }
           } catch (error) {
             console.error('Error sending transcript to extension:', error);
           }
@@ -147,4 +156,3 @@ wss.on("connection", (ws) => {
 wss.on("error", (error) => {
   console.error("WebSocket server error:", error);
 });
-

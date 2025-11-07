@@ -6,7 +6,7 @@ let currentTabId = null;
 const WS_URL = 'ws://localhost:8080';
 
 // Forward transcript to content script on the recorded tab
-async function forwardTranscriptToContentScript(text) {
+async function forwardTranscriptToContentScript(text, isFinal = true) {
   try {
     // Use the tab that's being recorded, or fall back to active tab
     let targetTabId = currentTabId;
@@ -89,9 +89,11 @@ function connectWebSocket() {
           const data = JSON.parse(event.data);
           console.log('[Background] Received WebSocket message:', data);
           if (data.type === 'transcript' && data.text) {
-            console.log('[Background] Processing transcript:', data.text);
+            const transcriptType = data.is_final ? 'final' : 'interim';
+            console.log(`[Background] Processing ${transcriptType} transcript:`, data.text);
             // Forward transcript to content script on active tab
-            forwardTranscriptToContentScript(data.text);
+            // Both interim and final results are sent for faster display
+            forwardTranscriptToContentScript(data.text, data.is_final);
           } else {
             console.log('[Background] Message type not transcript:', data.type);
           }
