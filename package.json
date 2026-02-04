@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YuvrajGupta1808/real-time-captions.git"
+    "url": "git+https://github.com/chetas1208/real-time-captions.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Chetas Parekh",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/YuvrajGupta1808/real-time-captions/issues"
+    "url": "https://github.com/chetas1208/real-time-captions/issues"
   },
-  "homepage": "https://github.com/YuvrajGupta1808/real-time-captions#readme",
+  "homepage": "https://github.com/chetas1208/real-time-captions#readme",
   "dependencies": {
     "@deepgram/sdk": "^4.11.2",
     "cross-fetch": "^4.1.0",

@@ -43,7 +43,7 @@ A real-time audio transcription system that captures audio from browser tabs and
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YuvrajGupta1808/real-time-captions.git
+git clone https://github.com/chetas1208/real-time-captions.git
 cd real-time-captions
 ```
 
@@ -286,7 +286,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/YuvrajGupta1808/real-time-captions/issues)
+- **Issues**: [GitHub Issues](https://github.com/chetas1208/real-time-captions/issues)
 - **Deepgram Docs**: [Deepgram Documentation](https://developers.deepgram.com/)
 
 ## Acknowledgments
